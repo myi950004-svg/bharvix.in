@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BHARVIX Master Portal | Official Website</title>
+
+  <meta name="description" content="BHARVIX Master Portal - एक आधुनिक डिजिटल प्लेटफॉर्म। BHARVIX की डिजिटल सेवाओं और वेबसाइटों के लिए आपका एक विश्वसनीय केंद्र।">
+
+  <meta name="keywords" content="BHARVIX, BHARVIX Master Portal, BHARVIX Official Website">
+
+  <meta name="author" content="BHARVIX">
+
+  <meta name="theme-color" content="#08152d">
+
+  <meta property="og:title" content="BHARVIX Master Portal">
+  <meta property="og:description" content="One Platform. Multiple Possibilities.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bharvix.in/">
+
+  <link rel="canonical" href="https://bharvix.in/">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6f8fc;
+      color: #17243d;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: #08152d;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #243754;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .brand-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg,#36b9ff,#2465e8);
+      border-radius: 12px;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-sub {
+      display: block;
+      color: #a9bedb;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #dce7f8;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: #55bdff;
+    }
+
+    .nav-btn {
+      background: #2879ed;
+      padding: 11px 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 80% 20%,#173d75 0%,transparent 42%),
+        linear-gradient(125deg,#08152d,#102b50 65%,#123d6b);
+      color: white;
+      padding: 105px 0 110px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 15px;
+      background: #ffffff12;
+      border: 1px solid #ffffff30;
+      border-radius: 30px;
+      color: #75c8ff;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(39px,6vw,68px);
+      line-height: 1.12;
+      margin-bottom: 25px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: #55b9ff;
+    }
+
+    .hero p {
+      color: #c4d3e9;
+      font-size: 18px;
+      max-width: 640px;
+      margin-bottom: 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 9px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: #3189f5;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #176bd5;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid #829dbd;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: #ffffff15;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 690px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading small {
+      color: #2678db;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px,4vw,42px);
+      margin: 10px 0;
+      color: #102344;
+    }
+
+    .section-heading p {
+      color: #65738a;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 36px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #63718a;
+      margin-bottom: 15px;
+    }
+
+    .about-visual {
+      min-height: 290px;
+      border-radius: 24px;
+      background: linear-gradient(140deg,#102d55,#267ee8);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 70px;
+      box-shadow: 0 20px 50px #173c7025;
+    }
+
+    .services {
+      background: #edf2f9;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e9f3;
+      border-radius: 16px;
+      padding: 28px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px #10234412;
+    }
+
+    .card-icon {
+      width: 53px;
+      height: 53px;
+      background: #e8f2ff;
+      color: #2678df;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      border-radius: 13px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #6a7890;
+      font-size: 14px;
+    }
+
+    .directory {
+      background: white;
+    }
+
+    .directory-box {
+      text-align: center;
+      padding: 45px 25px;
+      background: linear-gradient(135deg,#edf5ff,#f8fbff);
+      border: 1px dashed #a8c4e8;
+      border-radius: 18px;
+    }
+
+    .directory-box h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .directory-box p {
+      color: #66758d;
+    }
+
+    .contact {
+      background: #0c1d38;
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      color: #b9c9df;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #061125;
+      color: #b7c5d8;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media(max-width:800px) {
+      .navbar {
+        padding: 15px 0;
+        flex-wrap: wrap;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:520px) {
+      .brand-name {
+        font-size: 18px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#" class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        <div class="brand-name">BHARVIX</div>
+        <span class="brand-sub">MASTER PORTAL</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Platform</a>
+      <a href="#websites">Websites</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        WELCOME TO BHARVIX
+      </span>
+
+      <h1>
+        One Platform.<br>
+        <span>Multiple Possibilities.</span>
+      </h1>
+
+      <p>
+        BHARVIX Master Portal में आपका स्वागत है।
+        एक आधुनिक डिजिटल प्लेटफॉर्म, जहाँ हमारी
+        डिजिटल पहचान और भविष्य की सेवाएँ एक ही
+        स्थान पर उपलब्ध होंगी।
+      </p>
+
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">
+          Explore BHARVIX →
+        </a>
+
+        <a href="#websites" class="btn btn-outline">
+          Explore Websites
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-text">
+      <small>ABOUT BHARVIX</small>
+
+      <h2>
+        एक नई डिजिटल पहचान।
+        एक बेहतर भविष्य।
+      </h2>
+
+      <p>
+        BHARVIX Master Portal एक केंद्रीय डिजिटल
+        प्लेटफॉर्म के रूप में तैयार किया जा रहा है।
+      </p>
+
+      <p>
+        हमारा उद्देश्य विभिन्न वेबसाइटों और
+        डिजिटल सेवाओं को एक व्यवस्थित और
+        सुविधाजनक स्थान पर प्रस्तुत करना है।
+      </p>
+
+      <a href="#services" class="btn btn-primary">
+        Discover More →
+      </a>
+    </div>
+
+    <div class="about-visual">
+      ◈
+    </div>
+
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>OUR PLATFORM</small>
+      <h2>BHARVIX Digital Ecosystem</h2>
+      <p>
+        एक केंद्रीय प्लेटफॉर्म, जिसमें भविष्य में
+        अलग-अलग डिजिटल प्रोजेक्ट्स को जोड़ा जा सकेगा।
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-icon">✦</div>
+        <h3>Digital Platform</h3>
+        <p>
+          BHARVIX की डिजिटल पहचान और
+          प्लेटफॉर्म से जुड़ी जानकारी।
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">◎</div>
+        <h3>Website Network</h3>
+        <p>
+          विभिन्न वेबसाइटों को एक केंद्रीय
+          स्थान पर प्रदर्शित करने की व्यवस्था।
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">◇</div>
+        <h3>Future Innovation</h3>
+        <p>
+          भविष्य में नई डिजिटल सुविधाओं और
+          प्रोजेक्ट्स को जोड़ने की संभावना।
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section directory" id="websites">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>EXPLORE OUR NETWORK</small>
+      <h2>Our Websites</h2>
+      <p>
+        BHARVIX से जुड़ी वेबसाइटों का केंद्रीय स्थान।
+      </p>
+    </div>
+
+    <div class="directory-box">
+      <h3>Our Digital Network is Growing</h3>
+      <p>
+        हमारी वेबसाइट डायरेक्टरी में नई वेबसाइटें
+        भविष्य में यहाँ प्रदर्शित की जाएँगी।
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+
+    <h2>Welcome to BHARVIX</h2>
+
+    <p>
+      BHARVIX के डिजिटल सफर का हिस्सा बनिए।
+    </p>
+
+    <a href="#home" class="btn btn-primary">
+      Back to Top ↑
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year">2026</span>
+    <strong> BHARVIX Master Portal.</strong>
+    All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
