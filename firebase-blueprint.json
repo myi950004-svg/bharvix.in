@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user preferences and profile metadata isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "themeMode": { "type": "string", "enum": ["light", "ocean", "midnight"] },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["gemini-helium", "gemini-3.5-flash-lite", "gemini-4-neon", "gemini-4-carbon"]
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "themeMode", "preferredModel", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Saved Bookmark",
+      "description": "User-saved portal link or search match stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "url", "category", "note", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "Gemini Chat Session",
+      "description": "A multi-turn AI assistant thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rolePersona": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "model": {
+          "type": "string",
+          "enum": ["gemini-helium", "gemini-3.5-flash-lite", "gemini-4-neon", "gemini-4-carbon"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "rolePersona", "model", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Gemini Chat Message",
+      "description": "An individual turn within a user-owned chat session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content", "model", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preferences keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved links and search hits scoped strictly to the owning user."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Multi-turn Gemini chat threads scoped strictly to the owning user."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages under a verified parent chat session."
+    }
+  }
+}

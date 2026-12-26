@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #071a35;
+  --color-navy-light: #102b50;
+  --color-brand-blue: #1769e8;
+  --color-brand-cyan: #48c6ef;
+  --color-surface-light: #f4f8fd;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --navy: #071a35;
+  --blue: #1769e8;
+  --cyan: #48c6ef;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: #182b45;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bharvix-prose p {
+  margin-bottom: 0.6rem;
+}
+.bharvix-prose p:last-child {
+  margin-bottom: 0;
+}
+.bharvix-prose ul,
+.bharvix-prose ol {
+  margin: 0.5rem 0 0.7rem 1.25rem;
+}
+.bharvix-prose ul {
+  list-style-type: disc;
+}
+.bharvix-prose ol {
+  list-style-type: decimal;
+}
+.bharvix-prose li {
+  margin-bottom: 0.25rem;
+}
+.bharvix-prose h1,
+.bharvix-prose h2,
+.bharvix-prose h3 {
+  font-weight: 800;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.bharvix-prose code {
+  background: rgba(23, 105, 232, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+}
+.bharvix-prose a {
+  color: #1769e8;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
