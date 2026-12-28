@@ -1,6 +1,5 @@
 {
   "name": "BHARVIX | Master Digital Portal",
-  "description": "BHARVIX Master Portal - Discover digital platforms, technology, websites, 3D showcase, AI assistant, smart semantic search, and layered SVG studio.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "description": "BHARVIX Master Portal - Discover digital platforms, technology, websites and online solutions.",
+  "requestFramePermissions": []
 }
