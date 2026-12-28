@@ -127,11 +127,44 @@ document.addEventListener("DOMContentLoaded", () => {
         return `Session: ${hrs}h ${rem}m left`;
     }
 
+    function getApiBaseUrl() {
+        const raw = window.BHARVIX_CONFIG && typeof window.BHARVIX_CONFIG.API_BASE_URL === "string"
+            ? window.BHARVIX_CONFIG.API_BASE_URL.trim()
+            : "";
+        if (!raw) return "";
+        try {
+            const parsed = new URL(raw);
+            const isLocalHttp = parsed.protocol === "http:" &&
+                (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1");
+            if (parsed.protocol === "https:" || isLocalHttp) {
+                return parsed.origin;
+            }
+        } catch {
+            return "";
+        }
+        return "";
+    }
+
+    function resolveApiUrl(path) {
+        const base = getApiBaseUrl();
+        return base ? `${base}${path}` : path;
+    }
+
+    function resolveCredentials(targetUrl) {
+        try {
+            return new URL(targetUrl, window.location.origin).origin !== window.location.origin
+                ? "include"
+                : "same-origin";
+        } catch {
+            return "same-origin";
+        }
+    }
+
     function safeDisplayImg(value) {
         if (typeof value !== "string") return "";
         const trimmed = value.trim();
         if (/^\/api\/uploads\/[a-f0-9-]{36}\.(png|jpg|webp|gif)$/i.test(trimmed)) {
-            return trimmed;
+            return resolveApiUrl(trimmed);
         }
         try {
             const parsed = new URL(trimmed);
@@ -149,15 +182,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     async function apiRequest(url, options = {}) {
+        const targetUrl = resolveApiUrl(url);
         const headers = {
             "X-Requested-With": "BHARVIX-Admin",
             ...(options.body ? { "Content-Type": "application/json" } : {}),
             ...(options.headers || {}),
         };
 
-        const response = await fetch(url, {
+        const response = await fetch(targetUrl, {
             method: options.method || "GET",
-            credentials: "same-origin",
+            credentials: resolveCredentials(targetUrl),
             headers,
             body: options.body ? JSON.stringify(options.body) : undefined,
         });
@@ -435,7 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Admin Login service is currently unavailable. Please connect the BHARVIX backend server."
                 ),
                 el("p", { className: "admin-login-subtitle" },
-                    "Static hosting (such as GitHub Pages) cannot securely verify passwords or manage HttpOnly sessions. Deploy the included server.js on a Node.js host with HTTPS to enable secure administrator login."
+                    "Static hosting (such as Cloudflare Pages or GitHub Pages) cannot verify passwords or manage HttpOnly sessions directly. Deploy server.js on a Node.js host with HTTPS, set API_BASE_URL in config.js, and add your frontend domain to ALLOWED_ORIGINS on the server."
                 ),
                 el("button", {
                     type: "button",

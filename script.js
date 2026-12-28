@@ -49,13 +49,37 @@ document.addEventListener("DOMContentLoaded", () => {
         return "";
     }
 
+    // Configured custom backend URL (empty string = same-origin)
+    function getApiBaseUrl() {
+        const raw = window.BHARVIX_CONFIG && typeof window.BHARVIX_CONFIG.API_BASE_URL === "string"
+            ? window.BHARVIX_CONFIG.API_BASE_URL.trim()
+            : "";
+        if (!raw) return "";
+        try {
+            const parsed = new URL(raw);
+            const isLocalHttp = parsed.protocol === "http:" &&
+                (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1");
+            if (parsed.protocol === "https:" || isLocalHttp) {
+                return parsed.origin;
+            }
+        } catch (error) {
+            return "";
+        }
+        return "";
+    }
+
+    function resolveApiUrl(path) {
+        const base = getApiBaseUrl();
+        return base ? `${base}${path}` : path;
+    }
+
     // Safe Image Source Validation (internal uploaded path, http/https, or base64 raster data URI)
     function safeImageSrc(value) {
         if (typeof value !== "string") return "";
         const trimmed = value.trim();
         if (!trimmed) return "";
         if (/^\/api\/uploads\/[a-f0-9-]{36}\.(png|jpg|webp|gif)$/i.test(trimmed)) {
-            return trimmed;
+            return resolveApiUrl(trimmed);
         }
         if (RASTER_DATA_URI_RE.test(trimmed)) {
             return trimmed;
@@ -870,8 +894,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function hydrateFromServer() {
         try {
-            const response = await fetch("/api/public/portal", {
-                credentials: "same-origin",
+            const apiUrl = resolveApiUrl("/api/public/portal");
+            const isCrossOrigin =
+                new URL(apiUrl, window.location.origin).origin !== window.location.origin;
+            const response = await fetch(apiUrl, {
+                credentials: isCrossOrigin ? "include" : "same-origin",
                 cache: "no-store",
             });
             const contentType = response.headers.get("content-type") || "";

@@ -26,11 +26,31 @@ const MAX_LOGS = 200;
 const PUBLIC_FILES = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
+  ['/config.js', 'config.js'],
   ['/style.css', 'style.css'],
   ['/script.js', 'script.js'],
   ['/admin.css', 'admin.css'],
   ['/admin.js', 'admin.js'],
 ]);
+
+const ALLOWED_ORIGINS = new Set(
+  String(process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => {
+      try {
+        const parsed = new URL(entry);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.origin.toLowerCase();
+        }
+      } catch {
+        return '';
+      }
+      return '';
+    })
+    .filter(Boolean)
+);
 
 const ALLOWED_IMAGE_MIME = new Map([
   ['image/png', 'png'],
@@ -476,22 +496,70 @@ app.use((err, req, res, next) => {
   return next(err);
 });
 
-// CSRF protection for state-changing API routes (Origin match or custom header required)
+function getExpectedHost(req) {
+  return String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+}
+
+function parseOriginInfo(req, originHeader) {
+  if (!originHeader || typeof originHeader !== 'string') return null;
+  try {
+    const parsed = new URL(originHeader.trim());
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    const expectedHost = getExpectedHost(req);
+    const sameHost = Boolean(expectedHost && parsed.host.toLowerCase() === expectedHost);
+    const allowedCrossOrigin = !sameHost && ALLOWED_ORIGINS.has(parsed.origin.toLowerCase());
+    return {
+      origin: parsed.origin,
+      host: parsed.host.toLowerCase(),
+      sameHost,
+      allowedCrossOrigin,
+      allowed: sameHost || allowedCrossOrigin,
+    };
+  } catch {
+    return null;
+  }
+}
+
+// Strict CORS allowlist for API routes when frontend is hosted on a separate origin
+app.use('/api', (req, res, next) => {
+  const originHeader = req.headers.origin;
+  if (originHeader) {
+    const info = parseOriginInfo(req, originHeader);
+    res.setHeader('Vary', 'Origin');
+    if (info && info.allowed) {
+      res.setHeader('Access-Control-Allow-Origin', info.origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Requested-With');
+      res.setHeader('Access-Control-Max-Age', '600');
+    } else if (req.method === 'OPTIONS') {
+      return res.status(403).json({ error: 'Origin not allowed by CORS policy.' });
+    }
+  }
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+  return next();
+});
+
+// CSRF protection for state-changing API routes (same-host or allowlisted Origin + custom header required)
 function verifyCsrf(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
 
   const xRequestedWith = String(req.headers['x-requested-with'] || '');
   const origin = req.headers.origin;
-  const expectedHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
 
   if (origin) {
-    try {
-      const originHost = new URL(origin).host;
-      if (expectedHost && originHost !== expectedHost) {
-        return res.status(403).json({ error: 'Cross-origin request rejected.' });
-      }
-    } catch {
+    const info = parseOriginInfo(req, origin);
+    if (!info) {
       return res.status(403).json({ error: 'Invalid Origin header.' });
+    }
+    if (!info.allowed) {
+      return res.status(403).json({ error: 'Cross-origin request rejected.' });
+    }
+    if (info.allowedCrossOrigin && xRequestedWith !== 'BHARVIX-Admin') {
+      return res.status(403).json({ error: 'Missing required request verification header.' });
     }
   } else if (xRequestedWith !== 'BHARVIX-Admin') {
     return res.status(403).json({ error: 'Missing required request verification header.' });
@@ -518,6 +586,11 @@ function requireAdmin(req, res, next) {
 
 const PUBLIC_SITE_STATUSES = new Set(['active', 'coming_soon', 'maintenance']);
 const ALL_SITE_STATUSES = new Set(['active', 'coming_soon', 'maintenance', 'inactive', 'draft']);
+
+app.get('/api/health', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ status: 'ok', service: 'bharvix-backend' });
+});
 
 app.get('/api/public/portal', (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -559,6 +632,7 @@ app.get('/api/uploads/:filename', (req, res) => {
   }
   res.setHeader('Cache-Control', 'public, max-age=86400');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   return res.sendFile(resolved);
 });
 
