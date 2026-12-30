@@ -1,3 +1,5 @@
+.git
+.wrangler
 server.js
 worker.js
 wrangler.jsonc
