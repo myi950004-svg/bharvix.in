@@ -14,5 +14,5 @@
 // Also add your frontend domain to ALLOWED_ORIGINS on the backend server:
 //   ALLOWED_ORIGINS=https://bharvix.in,https://www.bharvix.in
 window.BHARVIX_CONFIG = Object.freeze({
-  API_BASE_URL: "",
+  API_BASE_URL: "https://p60zetr5.up.railway.app",
 });
